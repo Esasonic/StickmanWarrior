@@ -4,6 +4,7 @@
 #include "include/player.h"
 #include "include/stickman.h"
 #include "include/landing_page.h"
+#include "include/ennemis.h"
 
 static SDL_Window *window = NULL;
 SDL_Renderer *first_context;
@@ -114,6 +115,9 @@ SDL_AppResult SDL_AppIterate(void *appstate)
             SDL_RenderTexture(first_context, flamme, &source, &position);
         }
     }
+
+    float flamme_x = attaque_x + attaque_direction * (float)(SDL_GetTicks() - attaque_debut) * 0.5f;
+    gerer_ennemis(first_context, stickman_x, stickman_y, wScreen, hScreen, punch_direction, punch_frame, attaque_active, flamme_x);
 
     SDL_RenderPresent(first_context);
     return SDL_APP_CONTINUE;
