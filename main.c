@@ -80,8 +80,8 @@ SDL_AppResult SDL_AppIterate(void *appstate)
     SDL_SetRenderDrawColor(first_context, 0, 0, 0, 255);
     SDL_RenderClear(first_context);
 
-    if (go_right) stickman_x += 1;
-    if (go_left) stickman_x -= 1;
+    if (go_right) stickman_x += 0.1;
+    if (go_left) stickman_x -= 0.1;
 
     int punch_frame = 0;
     if (punch_direction != 0)
