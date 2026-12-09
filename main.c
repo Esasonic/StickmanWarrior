@@ -84,6 +84,11 @@ SDL_AppResult SDL_AppIterate(void *appstate)
     if (go_right) stickman_x += 0.1;
     if (go_left) stickman_x -= 0.1;
 
+    int walk_frame = 0;
+
+if(go_right || go_left){
+    walk_frame = (SDL_GetTicks() / 200) % 2 + 1;
+}
     int punch_frame = 0;
     if (punch_direction != 0)
     {
@@ -94,8 +99,7 @@ SDL_AppResult SDL_AppIterate(void *appstate)
         else punch_direction = 0;
     }
 
-    render_stickman(first_context, stickman_x, stickman_y, punch_direction, punch_frame);
-
+render_stickman(first_context, stickman_x, stickman_y, punch_direction, punch_frame, walk_frame);
     if (attaque_active)
     {
         Uint64 temps = SDL_GetTicks() - attaque_debut;

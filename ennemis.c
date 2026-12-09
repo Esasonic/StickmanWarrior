@@ -105,9 +105,8 @@ void gerer_ennemis(SDL_Renderer *renderer, float joueur_x, float joueur_y, int l
         else if (temps < 200) frame = 2;
         else if (temps < 300) frame = 3;
 
-        render_stickman(renderer, e->x, joueur_y, frame != 0 ? direction : 0, frame);
-
-        SDL_FRect tete = {e->x - 15.0f, joueur_y - 30.0f, 30.0f, 30.0f};
+render_stickman(renderer, e->x, joueur_y, frame != 0 ? direction : 0, frame, 0);        
+SDL_FRect tete = {e->x - 15.0f, joueur_y - 30.0f, 30.0f, 30.0f};
         SDL_SetRenderDrawColor(renderer, 200, 30, 30, 255);
         SDL_RenderFillRect(renderer, &tete);
 
